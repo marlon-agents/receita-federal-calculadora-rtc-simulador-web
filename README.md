@@ -1,8 +1,29 @@
-# Simulador Web da Calculadora RTC — Receita Federal (`rfb-rtc-workbench`)
+# Simulador Web da Calculadora RTC — Receita Federal (Reforma Tributária LC 214/2025)
 
-**Bancada Visual & Simulador Completo da Reforma Tributária Brasileira (LC 214/2025 & NT 2026.005)**
+**Simulador Web Full-Stack para a Calculadora RTC da Receita Federal do Brasil: CBS, IBS, Imposto Seletivo (IS), Simples Nacional, Base Unificada 2026–2033, Estúdio XML (NT 2026.005) e Gerador DANFSe em PDF.**
 
-Plataforma full-stack (FastAPI + React/TypeScript/Tailwind/Recharts) que integra os 3 repositórios oficiais da Receita Federal do Brasil (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional` e `calculadora-rtc-gerador-danfse`, além de suporte opcional ao `RFB_GATEWAY_URL`) com **motor híbrido `RFB_MODE=auto|live|sandbox`**.
+[![Landing Page](https://img.shields.io/badge/Landing%20Page-GitHub%20Pages-10b981?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![CI](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml/badge.svg)](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml)
+[![Compatível Receita Federal](https://img.shields.io/badge/Receita%20Federal-Compat%C3%ADvel%20RTC-0ea5e9?style=for-the-badge)](https://github.com/ReceitaFederal)
+[![Legislação](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-f59e0b?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-22c55e?style=for-the-badge)](LICENSE)
+
+> **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+
+Plataforma web full-stack (**FastAPI + React + TypeScript + Tailwind CSS + Recharts**) compatível com os 3 repositórios oficiais da **Receita Federal do Brasil** (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional` e `calculadora-rtc-gerador-danfse`, além de suporte opcional ao `RFB_GATEWAY_URL`) com **motor híbrido `RFB_MODE=auto|live|sandbox`**.
+
+---
+
+## Ecossistema Completo — Suíte Receita Federal (4 Repositórios)
+
+Esta suíte de código aberto estende os projetos oficiais publicados em [github.com/ReceitaFederal](https://github.com/ReceitaFederal) com quatro soluções complementares e 100% em Português do Brasil:
+
+| Projeto | Função Principal | Repositório GitHub | Landing Page (GitHub Pages) |
+| :--- | :--- | :--- | :--- |
+| **API Gateway & SDKs** | API Gateway Unificada (FastAPI), SDK Python/TypeScript e CLI `rfb-rtc` | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/) |
+| **Copiloto Fiscal IA & MCP** | Servidor MCP com 10 ferramentas determinísticas e Copiloto sem alucinação | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
+| **Auditor Fiscal em Lote** | Auditoria de XML/ZIP/CSV/Excel, curva 2026–2033 e relatórios HTML/PDF/CSV | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
+| **Simulador Web Full-Stack** *(este repositório)* | Comparador Regime Geral vs Simples, Base Unificada, Dados Abertos, XML e DANFSe | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/) |
 
 ---
 
@@ -40,7 +61,7 @@ Plataforma full-stack (FastAPI + React/TypeScript/Tailwind/Recharts) que integra
 ## Arquitetura
 
 ```text
-rfb-rtc-workbench/
+receita-federal-calculadora-rtc-simulador-web/
 ├── backend/                          # FastAPI BFF (porta padrão 8020)
 │   ├── pyproject.toml
 │   ├── src/rfb_workbench_api/
@@ -50,13 +71,15 @@ rfb-rtc-workbench/
 │   │   ├── rfb_service.py            # Motor híbrido + XML lxml + PDF DANFSe fpdf2
 │   │   ├── main.py                   # Aplicação FastAPI & entrypoint uvicorn
 │   │   └── routes/                   # comparador, base_unificada, dados_abertos, xml_studio, danfse, presets, health
-│   └── tests/test_api.py             # Suite Pytest (>= 20 testes)
+│   └── tests/test_api.py             # Suíte Pytest (22 testes automatizados)
 ├── frontend/                         # React + Vite + TypeScript + Tailwind + Recharts
 │   ├── vite.config.ts                # Proxy /api -> http://localhost:8020
 │   └── src/
-│       ├── App.tsx                   # Shell fintech/fiscal + dark/light + badge de motor
+│       ├── App.tsx                   # Shell fiscal + tema claro/escuro + selo de motor
 │       ├── lib/api.ts                # Cliente HTTP tipado
-│       └── pages/                    # 5 workspaces completos
+│       └── pages/                    # 5 módulos visuais completos
+├── docs/                             # Landing Page SEO publicada no GitHub Pages
+├── .github/workflows/ci.yml          # Pipeline CI (Pytest + build React/TypeScript)
 ├── Dockerfile.backend
 ├── Dockerfile.frontend
 ├── nginx.conf
@@ -81,6 +104,13 @@ Todas as respostas incluem o cabeçalho `X-RFB-Engine-Mode: live | sandbox`.
 
 ## Como Executar Localmente
 
+### 0. Clonar o Repositório
+
+```bash
+git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web.git
+cd receita-federal-calculadora-rtc-simulador-web
+```
+
 ### 1. Backend BFF (porta `8020`)
 
 **Windows (PowerShell):**
@@ -99,7 +129,7 @@ backend/.venv/bin/uvicorn rfb_workbench_api.main:app --reload --port 8020
 
 Documentação interativa Swagger disponível em `http://localhost:8020/docs`.
 
-### 2. Frontend Workbench (porta `5173`)
+### 2. Interface Web do Simulador (porta `5173`)
 
 ```bash
 cd frontend
@@ -111,12 +141,12 @@ Acesse `http://localhost:5173`. O proxy do Vite redireciona `/api/*` automaticam
 
 ### 3. Docker Compose
 
-Somente Workbench (modo híbrido / sandbox):
+Somente o Simulador Web (modo híbrido / sandbox):
 ```bash
 docker compose up --build
 ```
 
-Workbench + 3 containers oficiais da Receita Federal (`rfb-official`):
+Simulador Web + 3 containers oficiais da Receita Federal (`rfb-official`):
 ```bash
 docker compose --profile rfb-official up --build
 ```
@@ -129,7 +159,7 @@ docker compose --profile rfb-official up --build
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Status do BFF, motor ativo (`live`/`sandbox`) e sonda dos serviços RFB |
 | `GET` | `/api/presets` | Lista os 5 cenários brasileiros pré-configurados |
-| `GET` | `/api/presets/{id}` | Detalhes de um preset específico |
+| `GET` | `/api/presets/{id}` | Detalhes de um cenário específico |
 | `POST` | `/api/comparador/simular` | Simulação lado a lado Regime Geral vs Simples Nacional + economia + gráficos |
 | `POST` | `/api/comparador/regime-geral` | Apuração Regime Geral com `memoriaCalculo` e diagnósticos `REG-*` |
 | `POST` | `/api/comparador/simples-nacional` | Apuração Simples Nacional (Anexos I–V, Fator R, sublimite, Art. 41, `VSN-*`) |
@@ -146,10 +176,10 @@ docker compose --profile rfb-official up --build
 ## Testes & Build
 
 ```powershell
-# Testes automatizados do Backend (20 testes)
+# Testes automatizados do Backend (22 testes)
 backend\.venv\Scripts\pytest backend/tests -v
 
-# Checagem TypeScript + Build de produção do Frontend
+# Checagem TypeScript + Build de produção da Interface Web
 cd frontend
 npm run build
 ```
@@ -163,6 +193,20 @@ npm run build
 - **Lei Complementar nº 123/2006** — Estatuto Nacional da Microempresa e Empresa de Pequeno Porte (Simples Nacional, Anexos I–V, Fator R e Sublimite).
 - **Nota Técnica 2026.005** — Leiaute XML dos grupos `<IBSCBS>` e `<IS>` para NF-e, NFC-e e NFS-e Padrão Nacional.
 
-## Licença
+---
 
-Distribuído sob a licença **MIT**. Consulte [LICENSE](LICENSE) para mais informações.
+## Palavras-chave & Compatibilidade Oficial
+
+Este repositório foi projetado com total aderência aos contratos dos repositórios oficiais publicados pela **Receita Federal do Brasil** ([github.com/ReceitaFederal](https://github.com/ReceitaFederal)):
+
+- `ReceitaFederal/calculadora-rtc-regime-regular` — Cálculo de CBS, IBS e Imposto Seletivo (Regime Geral)
+- `ReceitaFederal/calculadora-rtc-simples-nacional` — Observabilidade e apuração do Simples Nacional (Anexos I–V, Fator R, Sublimite e Art. 41)
+- `ReceitaFederal/calculadora-rtc-gerador-danfse` — Geração de DANFSe em PDF a partir do XML NFS-e Padrão Nacional
+
+**Termos cobertos:** Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, NT 2026.005, CBS, IBS, Imposto Seletivo (IS), Simples Nacional, DANFSe, NF-e, NFC-e, NFS-e, Base de Cálculo Unificada 2026–2033, Dados Abertos Tributários, FastAPI, React, TypeScript.
+
+## Contribuição, Segurança & Licença
+
+- Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para contribuir com melhorias e novos cenários fiscais.
+- Consulte [SECURITY.md](SECURITY.md) para reportar vulnerabilidades com responsabilidade.
+- Distribuído sob a licença **MIT** — veja [LICENSE](LICENSE).

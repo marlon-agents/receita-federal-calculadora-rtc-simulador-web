@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Se você utilizar este Simulador Web da Calculadora RTC em pesquisas, artigos técnicos ou projetos fiscais, por favor cite-o conforme abaixo."
+title: "Simulador Web da Calculadora RTC — Receita Federal (Reforma Tributária LC 214/2025 e NT 2026.005)"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+type: software
+authors:
+  - family-names: "Ferreira"
+    given-names: "Marlon"
+    alias: "marlonferreira1800-hue"
+repository-code: "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web"
+url: "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/"
+abstract: "Plataforma web full-stack em FastAPI e React/TypeScript compatível com os repositórios oficiais da Calculadora RTC da Receita Federal do Brasil (LC 214/2025 e NT 2026.005), incluindo Comparador Regime Geral vs Simples Nacional, Base de Cálculo Unificada 2026–2033, Explorador de Dados Abertos, Estúdio XML e Gerador DANFSe em PDF."
+keywords:
+  - receita-federal
+  - calculadora-rtc
+  - reforma-tributaria
+  - lc-214-2025
+  - nt-2026-005
+  - cbs
+  - ibs
+  - imposto-seletivo
+  - simples-nacional
+  - danfse
+  - simulador-tributario
