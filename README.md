@@ -12,6 +12,8 @@
 
 [![Prévia da landing page](docs/5-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
+> **Projeto open source independente (MIT), sem vínculo com a Receita Federal.** Usa as calculadoras abertas da Receita e não substitui consultoria tributária.
+
 > **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
 Plataforma web full-stack (**FastAPI + React + TypeScript + Tailwind CSS + Recharts**) compatível com os 3 repositórios oficiais da **Receita Federal do Brasil** (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional` e `calculadora-rtc-gerador-danfse`, além de suporte opcional ao `RFB_GATEWAY_URL`) com **motor híbrido `RFB_MODE=auto|live|sandbox`**.
