@@ -10,7 +10,7 @@
 
 ## Prévia
 
-[![Prévia da landing page](docs/1-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![Prévia da landing page](docs/5-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
 > **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
