@@ -1,73 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Simulador Web da Calculadora RTC — Receita Federal (LC 214/2025 e NT 2026.005)">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0c1527"/>
-      <stop offset="100%" stop-color="#081a21"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="55%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="85%" cy="18%" r="42%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="15%" cy="88%" r="38%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <!-- Papel marfim editorial de alto contraste -->
+  <rect width="1200" height="630" fill="#F7F6F2"/>
 
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <!-- Faixa superior estilo Diário Oficial -->
+  <rect x="0" y="0" width="1200" height="44" fill="#EFECE4"/>
+  <line x1="0" y1="44" x2="1200" y2="44" stroke="#DDD8CC" stroke-width="1"/>
+  <text x="56" y="27" fill="#434852" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="1.2">EDIÇÃO REFORMA TRIBUTÁRIA · EC 132/2023 · LC 214/2025 · NT 2026.005</text>
+  <text x="1144" y="27" text-anchor="end" fill="#0B5D3B" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">CÓDIGO ABERTO · LICENÇA MIT</text>
 
-  <!-- Subtle grid -->
-  <g stroke="#1e293b" stroke-opacity="0.38" stroke-width="1">
-    <path d="M0 126 H1200 M0 252 H1200 M0 378 H1200 M0 504 H1200"/>
-    <path d="M200 0 V630 M400 0 V630 M600 0 V630 M800 0 V630 M1000 0 V630"/>
+  <!-- Moldura estrutural hairline -->
+  <rect x="56" y="76" width="1088" height="498" fill="#FFFFFF" stroke="#DDD8CC" stroke-width="1.5"/>
+  <rect x="56" y="76" width="1088" height="4" fill="#111318"/>
+
+  <!-- Divisória vertical assimétrica (Editorial esquerda / Demonstrativo direita) -->
+  <line x1="724" y1="80" x2="724" y2="516" stroke="#DDD8CC" stroke-width="1"/>
+
+  <!-- Coluna Esquerda: Cabeçalho Editorial -->
+  <rect x="92" y="116" width="32" height="3" fill="#0B5D3B"/>
+  <text x="136" y="122" fill="#0B5D3B" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="1.2">COMPATÍVEL COM RECEITA FEDERAL</text>
+
+  <text x="92" y="198" fill="#111318" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="700" letter-spacing="-0.8">Simulador Web</text>
+  <text x="92" y="258" fill="#0B5D3B" font-family="Georgia, Times New Roman, serif" font-size="44" font-style="italic" font-weight="600" letter-spacing="-0.5">Calculadora RTC — RFB</text>
+
+  <text x="92" y="314" fill="#434852" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">Comparador Regime Geral vs. Simples Nacional,</text>
+  <text x="92" y="344" fill="#434852" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">Base Unificada 2026–2033, Dados Abertos,</text>
+  <text x="92" y="374" fill="#434852" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">Estúdio XML NT 2026.005 e DANFSe em PDF.</text>
+
+  <!-- Ficha técnica tabular -->
+  <line x1="92" y1="414" x2="684" y2="414" stroke="#111318" stroke-width="1.5"/>
+  <g font-family="IBM Plex Mono, Consolas, ui-monospace, monospace">
+    <text x="92" y="446" fill="#111318" font-size="20" font-weight="700">5 Módulos</text>
+    <text x="92" y="468" fill="#696E78" font-size="12">FastAPI + React</text>
+
+    <line x1="274" y1="422" x2="274" y2="478" stroke="#DDD8CC" stroke-width="1"/>
+    <text x="296" y="446" fill="#111318" font-size="20" font-weight="700">22/22 CI</text>
+    <text x="296" y="468" fill="#696E78" font-size="12">Pytest + Vite</text>
+
+    <line x1="472" y1="422" x2="472" y2="478" stroke="#DDD8CC" stroke-width="1"/>
+    <text x="494" y="446" fill="#0B5D3B" font-size="20" font-weight="700">Híbrido</text>
+    <text x="494" y="468" fill="#696E78" font-size="12">Live RFB / Sandbox</text>
   </g>
 
-  <!-- Outer card frame -->
-  <rect x="44" y="40" width="1112" height="550" rx="24" fill="#0b1220" fill-opacity="0.72" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="44" y="40" width="1112" height="5" rx="2.5" fill="url(#accent)"/>
+  <!-- Coluna Direita: Demonstrativo Fiscal Estilo Tabela Contábil -->
+  <rect x="752" y="112" width="356" height="368" fill="#F7F6F2" stroke="#DDD8CC" stroke-width="1"/>
+  <rect x="752" y="112" width="356" height="36" fill="#111318"/>
+  <text x="768" y="135" fill="#F7F6F2" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="0.8">DEMONSTRATIVO · LC 214/2025</text>
 
-  <!-- Top pill -->
-  <rect x="88" y="84" width="492" height="40" rx="20" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45"/>
-  <circle cx="112" cy="104" r="6" fill="#10b981"/>
-  <text x="130" y="110" fill="#a7f3d0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="17" font-weight="600">Compatível com Receita Federal — LC 214/2025 &amp; NT 2026.005</text>
+  <!-- Linhas da Tabela Contábil -->
+  <g font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="13">
+    <text x="768" y="178" fill="#696E78" font-size="11">IVA DUAL DE REFERÊNCIA (2033)</text>
+    <text x="768" y="206" fill="#111318" font-size="26" font-weight="700">26,50%</text>
+    <text x="1092" y="204" text-anchor="end" fill="#0B5D3B" font-size="12" font-weight="600">POR FORA</text>
+    <line x1="768" y1="224" x2="1092" y2="224" stroke="#DDD8CC" stroke-width="1"/>
 
-  <!-- Main title -->
-  <text x="88" y="205" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.8">Simulador Web</text>
-  <text x="88" y="264" fill="url(#accent)" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.6">Calculadora RTC — Receita Federal</text>
+    <text x="768" y="252" fill="#434852">Cesta Básica (200003)</text>
+    <text x="1092" y="252" text-anchor="end" fill="#0B5D3B" font-weight="700">−100%</text>
+    <line x1="768" y1="268" x2="1092" y2="268" stroke="#DDD8CC" stroke-width="1"/>
 
-  <!-- Subtitle -->
-  <text x="88" y="324" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23" font-weight="400">Comparador Regime Geral vs Simples Nacional, Base Unificada 2026–2033,</text>
-  <text x="88" y="358" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23" font-weight="400">Dados Abertos, Estúdio XML NT 2026.005 e Gerador DANFSe PDF.</text>
+    <text x="768" y="296" fill="#434852">Educação &amp; Saúde</text>
+    <text x="1092" y="296" text-anchor="end" fill="#0B5D3B" font-weight="700">−60%</text>
+    <line x1="768" y1="312" x2="1092" y2="312" stroke="#DDD8CC" stroke-width="1"/>
 
-  <!-- Feature pills -->
-  <g font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="600">
-    <rect x="88" y="400" width="174" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="110" y="427" fill="#38bdf8">CBS • IBS • IS</text>
+    <text x="768" y="340" fill="#434852">Imposto Seletivo (IS)</text>
+    <text x="1092" y="340" text-anchor="end" fill="#A16207" font-weight="700">+ Base IVA</text>
+    <line x1="768" y1="356" x2="1092" y2="356" stroke="#DDD8CC" stroke-width="1"/>
 
-    <rect x="278" y="400" width="212" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="300" y="427" fill="#10b981">Simples Nacional</text>
+    <text x="768" y="384" fill="#434852">Fator R (Simples V→III)</text>
+    <text x="1092" y="384" text-anchor="end" fill="#111318" font-weight="700">≥ 28,0%</text>
+    <line x1="768" y1="400" x2="1092" y2="400" stroke="#DDD8CC" stroke-width="1"/>
 
-    <rect x="506" y="400" width="184" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="528" y="427" fill="#f59e0b">Estúdio XML</text>
-
-    <rect x="706" y="400" width="194" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="728" y="427" fill="#e2e8f0">DANFSe em PDF</text>
-
-    <rect x="916" y="400" width="196" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="938" y="427" fill="#a7f3d0">FastAPI + React</text>
+    <rect x="768" y="418" width="324" height="44" fill="#EBF4EF" stroke="#B7D8C7" stroke-width="1"/>
+    <text x="782" y="438" fill="#0B5D3B" font-size="11" font-weight="700">SIMULADOR INTERATIVO AO VIVO</text>
+    <text x="782" y="454" fill="#434852" font-size="11">Regime Geral · Simples · XML · DANFSe</text>
   </g>
 
-  <!-- Bottom footer -->
-  <line x1="88" y1="490" x2="1112" y2="490" stroke="#1e293b" stroke-width="1"/>
-  <text x="88" y="540" fill="#94a3b8" font-family="Consolas, ui-monospace, monospace" font-size="18">github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web</text>
-  <rect x="976" y="514" width="136" height="38" rx="10" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45"/>
-  <text x="1001" y="539" fill="#a7f3d0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Licença MIT</text>
+  <!-- Rodapé interno da moldura -->
+  <line x1="56" y1="516" x2="1144" y2="516" stroke="#DDD8CC" stroke-width="1"/>
+  <rect x="56" y="517" width="1088" height="57" fill="#EFECE4"/>
+  <text x="92" y="551" fill="#111318" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="15" font-weight="500">marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web</text>
+  <rect x="968" y="530" width="140" height="31" fill="#0B5D3B"/>
+  <text x="1038" y="550" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">LC 214/2025</text>
 </svg>

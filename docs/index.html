@@ -7,7 +7,7 @@
   <meta name="description" content="Simulador Web full-stack compatível com a Calculadora RTC da Receita Federal (Reforma Tributária LC 214/2025 e NT 2026.005). Compare Regime Geral vs Simples Nacional, calcule Base Unificada 2026–2033, explore Dados Abertos, valide XML NF-e/NFS-e e gere DANFSe em PDF.">
   <meta name="keywords" content="Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, NT 2026.005, CBS, IBS, Imposto Seletivo, Simples Nacional, DANFSe, NF-e, NFC-e, NFS-e, calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional, calculadora-rtc-gerador-danfse, Simulador Tributário">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#F7F6F2">
   <link rel="canonical" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/">
 
   <!-- Open Graph -->
@@ -27,6 +27,11 @@
   <meta name="twitter:title" content="Simulador Web da Calculadora RTC — Receita Federal (LC 214/2025)">
   <meta name="twitter:description" content="Simule CBS, IBS, Imposto Seletivo, Simples Nacional, Base Unificada 2026–2033, XML NT 2026.005 e DANFSe PDF com código aberto e motor híbrido.">
   <meta name="twitter:image" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/og-card.svg">
+
+  <!-- Tipografia Editorial: Fraunces + Plus Jakarta Sans + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Dados Estruturados JSON-LD (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -67,7 +72,7 @@
             "name": "O que é a Calculadora RTC da Receita Federal e como este Simulador Web se integra a ela?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A Calculadora RTC (Regime Tributário de Consumo) é o conjunto de microserviços open-source publicados pela Receita Federal do Brasil (calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional e calculadora-rtc-gerador-danfse) para apuração da Reforma Tributária (LC 214/2025). Este Simulador Web consome esses serviços via motor híbrido RFB_MODE=auto|live|sandbox e oferece 5 módulos visuais interativos."
+              "text": "A Calculadora RTC (Regime Tributário de Consumo) é o conjunto de microserviços de código aberto publicados pela Receita Federal do Brasil (calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional e calculadora-rtc-gerador-danfse) para apuração da Reforma Tributária (LC 214/2025). Este Simulador Web consome esses serviços via motor híbrido RFB_MODE=auto|live|sandbox e oferece 5 módulos visuais interativos."
             }
           },
           {
@@ -110,621 +115,1431 @@
 
   <style>
     :root {
-      --bg: #070b14;
-      --bg-elevated: #0d1424;
-      --bg-card: #10192e;
-      --bg-code: #080d19;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(16, 185, 129, 0.4);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --radius: 16px;
-      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      --paper: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-tint: #EFECE4;
+      --rule: #DDD8CC;
+      --rule-strong: #111318;
+      --ink: #111318;
+      --ink-secondary: #434852;
+      --ink-muted: #696E78;
+      --green: #0B5D3B;
+      --green-tint: #EBF4EF;
+      --green-border: #B7D8C7;
+      --gold: #A16207;
+      --gold-tint: #FBF5E6;
+      --gold-border: #E8D29B;
+      --code-bg: #17191E;
+      --code-text: #ECEBE4;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(900px 500px at 85% -10%, rgba(16, 185, 129, 0.15), transparent 65%),
-        radial-gradient(800px 480px at 10% 10%, rgba(56, 189, 248, 0.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    code { font-family: var(--font-mono); font-size: 0.87em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* Navbar */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Faixa Superior Estilo Diário Oficial */
+    .gazette-bar {
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface-tint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+    .gazette-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .gazette-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .gazette-sep { color: #B4AEA0; }
+
+    /* Cabeçalho Editorial */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.82);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      background: rgba(247, 246, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
+      min-height: 64px;
       gap: 20px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
     }
-    .brand-mark {
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--emerald), var(--sky));
-      display: grid;
-      place-items: center;
-      color: #04131c;
-      font-weight: 900;
-      font-size: 0.9rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--green); }
     .nav-cta {
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: var(--emerald);
-      color: #031510 !important;
-      font-weight: 700;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-    .nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    /* Hero */
-    .hero { padding: 76px 0 56px; }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--green);
+      color: #FFFFFF !important;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-soft);
+      font-size: 13px;
+      border: 1px solid var(--green);
+      transition: background 0.15s ease;
     }
-    .badge.emerald {
-      background: var(--emerald-soft);
-      border-color: var(--border-strong);
-      color: #a7f3d0;
-    }
-    .badge.amber {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-    }
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
+    .nav-cta:hover { background: #08472D; }
 
-    h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.55rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-weight: 850;
-      margin-bottom: 20px;
-      max-width: 960px;
+    /* Hero Assimétrico com Simulador ao Vivo */
+    .hero {
+      padding: 48px 0 56px;
+      border-bottom: 1px solid var(--rule);
     }
-    .gradient-text {
-      background: linear-gradient(95deg, #34d399 0%, #38bdf8 55%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--green);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 3.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--green);
+      font-weight: 500;
     }
     .hero-lead {
-      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
-      color: var(--text-soft);
-      max-width: 780px;
-      margin-bottom: 32px;
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      margin-bottom: 28px;
+      max-width: 520px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 42px;
+      gap: 12px;
+      margin-bottom: 34px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #031510;
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.25);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
     }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-primary:hover {
+      background: var(--green);
+      border-color: var(--green);
+    }
     .btn-secondary {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--rule-strong);
     }
-    .btn-secondary:hover { border-color: var(--sky); transform: translateY(-2px); }
+    .btn-secondary:hover {
+      background: var(--surface-tint);
+    }
 
-    /* KPI Strip */
-    .kpi-grid {
+    /* Ficha Técnica no Hero */
+    .spec-ledger {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
     }
-    .kpi {
-      background: rgba(16, 25, 46, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+    .spec-cell {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
     }
-    .kpi-value {
-      font-size: 1.55rem;
-      font-weight: 800;
+    .spec-cell:nth-child(odd) {
+      padding-right: 16px;
+      border-right: 1px solid var(--rule);
+    }
+    .spec-cell:nth-child(even) {
+      padding-left: 16px;
+    }
+    .spec-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
-      color: var(--text);
-      margin-bottom: 4px;
     }
-    .kpi-label { font-size: 0.84rem; color: var(--text-muted); }
-
-    /* Sections */
-    section { padding: 56px 0; }
-    .section-eyebrow {
-      color: var(--emerald);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-    .section-desc {
-      color: var(--text-muted);
-      max-width: 740px;
-      margin-bottom: 32px;
+    .spec-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
-    /* Features Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    /* Mini-Simulador LC 214/2025 (Hero Direito) */
+    .sim-sheet {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
     }
-    .card {
-      background: linear-gradient(180deg, rgba(16, 25, 46, 0.92), rgba(11, 18, 34, 0.92));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-3px); }
-    .card-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: var(--sky-soft);
-      color: var(--sky);
-      margin-bottom: 14px;
-    }
-    .card-tag.emerald { background: var(--emerald-soft); color: #6ee7b7; }
-    .card-tag.amber { background: var(--amber-soft); color: #fcd34d; }
-    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
-    .card p { font-size: 0.93rem; color: var(--text-muted); }
-
-    /* Architecture */
-    .arch-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .arch-flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1.25fr;
-      align-items: center;
-      gap: 16px;
-    }
-    .arch-node {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .arch-node.highlight { border-color: var(--border-strong); }
-    .arch-node h3 { font-size: 1rem; margin-bottom: 8px; }
-    .arch-node ul { list-style: none; font-size: 0.86rem; color: var(--text-muted); display: grid; gap: 6px; }
-    .arch-node code { color: #7dd3fc; font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
-    .arch-arrow { color: var(--emerald); font-size: 1.5rem; font-weight: 800; text-align: center; }
-
-    /* Tabs / Quickstart */
-    .code-shell {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .tabs-bar {
+    .sim-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: rgba(16, 25, 46, 0.9);
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface-tint);
     }
-    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.88rem;
+    .sim-header-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .tab-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
-    .tab-btn.active {
-      background: var(--emerald-soft);
-      border-color: var(--border-strong);
-      color: #a7f3d0;
-    }
-    .copy-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-code);
-      color: var(--text-soft);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+    .sim-live-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--emerald); color: #a7f3d0; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    pre {
-      margin: 0;
-      padding: 22px;
-      background: var(--bg-code);
-      color: #e2e8f0;
-      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-      font-size: 0.88rem;
-      overflow-x: auto;
-      line-height: 1.6;
+      color: var(--green);
+      background: var(--green-tint);
+      border: 1px solid var(--green-border);
+      padding: 2px 8px;
     }
 
-    /* FAQ */
-    .faq-list { display: grid; gap: 12px; }
-    details.faq-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
+    .sim-scenarios {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
     }
-    details.faq-item[open] { border-color: rgba(16, 185, 129, 0.35); }
-    summary {
+    .scen-btn {
+      background: var(--surface);
+      border: none;
+      border-right: 1px solid var(--rule);
+      padding: 12px 10px;
+      text-align: left;
       cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .scen-btn:last-child { border-right: none; }
+    .scen-btn:hover { background: var(--paper); }
+    .scen-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .scen-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .scen-btn.active .scen-code { color: #C9D2CE; }
+    .scen-name {
+      display: block;
+      font-size: 12.5px;
       font-weight: 700;
-      font-size: 1rem;
-      list-style: none;
+      line-height: 1.25;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rule);
+      background: #FCFBF8;
+    }
+    .field-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
     }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--emerald); font-size: 1.3rem; font-weight: 700; }
-    details[open] summary::after { content: "−"; }
-    .faq-item p { margin-top: 12px; color: var(--text-muted); font-size: 0.94rem; }
+    .sim-input-row {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid #BDB7AA;
+      background: var(--surface);
+    }
+    .sim-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      background: var(--surface-tint);
+      border-right: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .sim-input, .sim-select {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .sim-select {
+      border: 1px solid #BDB7AA;
+      cursor: pointer;
+    }
+    .sim-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .quick-val-group { display: flex; gap: 6px; }
+    .quick-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .quick-val:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .fator-r-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--gold-tint);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .fator-r-box.visible { display: flex; }
+    .fator-r-box input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
 
-    /* Suite Cross-Link Grid */
-    .suite-grid {
+    .sim-compare {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
     }
-    .suite-card {
-      background: linear-gradient(180deg, rgba(16, 25, 46, 0.9), rgba(9, 14, 26, 0.95));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+    .regime-col {
+      padding: 16px 20px;
+    }
+    .regime-col:first-child {
+      border-right: 1px solid var(--rule);
+    }
+    .regime-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .regime-col.winner .regime-kicker { color: var(--green); }
+    .regime-total {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .regime-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+    .bar-track {
+      height: 7px;
+      background: var(--surface-tint);
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.rg { background: var(--green); }
+    .bar-fill.sn { background: var(--gold); }
+
+    .sim-verdict {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--green-tint);
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px;
+    }
+    .sim-verdict strong { color: var(--green); }
+    .sim-verdict-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .sim-ledger-wrap {
+      padding: 14px 20px 18px;
+    }
+    .sim-ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .sim-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+    .sim-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+    }
+    .sim-table tr:last-child td { border-bottom: none; }
+    .sim-table .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .sim-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Faixa de Índices Oficiais */
+    .indices-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+    }
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .index-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--rule);
+    }
+    .index-item:last-child { border-right: none; }
+    .index-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .index-num.green { color: var(--green); }
+    .index-num.gold { color: var(--gold); }
+    .index-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Seções Editoriais */
+    section.editorial-sec {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.9vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .sec-desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Grade Assimétrica dos 5 Módulos */
+    .modules-board {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+    }
+    .mod-row-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mod-row-mid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .mod-cell {
+      padding: 28px;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
-    .suite-card.current { border-color: var(--border-strong); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
-    .suite-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
-    .suite-card p { font-size: 0.91rem; color: var(--text-muted); }
-    .suite-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .suite-link {
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.7);
-      color: var(--text-soft);
+    .mod-cell:last-child { border-right: none; }
+    .mod-num {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 10px;
     }
-    .suite-link:hover { border-color: var(--sky); color: var(--sky); }
-    .suite-link.primary { background: var(--emerald-soft); border-color: var(--border-strong); color: #a7f3d0; }
+    .mod-route {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 2px 7px;
+    }
+    .mod-cell h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .mod-cell p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+    .mod-bullets {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .mod-footer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 28px;
+      background: var(--surface-tint);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .mod-footer-strip strong { color: var(--ink); }
 
+    /* Arquitetura em Linhas Finas */
+    .arch-frame {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      padding: 32px;
+    }
+    .arch-columns {
+      display: grid;
+      grid-template-columns: 1fr 48px 1.1fr 48px 1.25fr;
+      align-items: stretch;
+      gap: 0;
+    }
+    .arch-box {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .arch-box.core {
+      background: var(--surface);
+      border: 1px solid var(--green);
+      border-top: 3px solid var(--green);
+    }
+    .arch-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .arch-box.core .arch-label { color: var(--green); }
+    .arch-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .arch-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .arch-list li {
+      padding-left: 12px;
+      border-left: 2px solid var(--rule);
+    }
+    .arch-box.core .arch-list li { border-left-color: var(--green-border); }
+    .arch-list a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .arch-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink);
+      position: relative;
+    }
+    .arch-connector::before {
+      content: "";
+      width: 100%;
+      height: 1px;
+      background: var(--rule-strong);
+      position: absolute;
+      top: 50%;
+      left: 0;
+    }
+    .arch-connector span {
+      position: relative;
+      background: var(--surface);
+      padding: 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .arch-caption {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Quickstart com Abas Limpas */
+    .quick-shell {
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      background: var(--surface);
+    }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--rule);
+      padding: 0 16px;
+      background: var(--surface-tint);
+    }
+    .tab-group { display: flex; flex-wrap: wrap; }
+    .tab-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+      background: var(--surface);
+    }
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    pre {
+      margin: 0;
+      padding: 24px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    /* FAQ Editorial */
+    .faq-list {
+      border-top: 2px solid var(--ink);
+      background: var(--surface);
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    details.faq-item {
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 26px;
+    }
+    details.faq-item:last-child { border-bottom: none; }
+    details.faq-item[open] { background: #FCFBF8; }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin-top: 12px;
+      max-width: 860px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    /* Suíte Completa (4 Repositórios) */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      background: var(--surface);
+    }
+    .suite-card {
+      padding: 26px 28px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .suite-card:nth-child(even) { border-right: none; }
+    .suite-card:nth-last-child(-n+2) { border-bottom: none; }
+    .suite-card.current { background: var(--green-tint); }
+    .suite-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .suite-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .suite-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .suite-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .suite-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .suite-link:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .suite-link.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+    .suite-link.primary:hover {
+      background: #08472D;
+    }
+
+    /* Rodapé Editorial */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      background: var(--surface-tint);
+      padding: 36px 0 44px;
+      font-size: 13px;
+      color: var(--ink-secondary);
     }
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
       align-items: center;
+      gap: 20px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .footer-links a { text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links a:hover { color: var(--green); }
 
-    @media (max-width: 960px) {
-      .kpi-grid, .cards-grid, .suite-grid { grid-template-columns: repeat(2, 1fr); }
-      .arch-flow { grid-template-columns: 1fr; }
-      .arch-arrow { transform: rotate(90deg); }
+    @media (max-width: 1024px) {
+      .hero-grid, .sec-head, .mod-row-top, .mod-row-mid, .suite-grid {
+        grid-template-columns: 1fr;
+      }
+      .mod-cell, .suite-card {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .suite-card:last-child { border-bottom: none; }
+      .indices-grid { grid-template-columns: repeat(2, 1fr); }
+      .index-item:nth-child(2n) { border-right: none; }
+      .index-item:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+      .arch-columns { grid-template-columns: 1fr; gap: 12px; }
+      .arch-connector { height: 28px; }
+      .arch-connector::before { width: 1px; height: 100%; left: 50%; top: 0; }
       .nav-links { display: none; }
     }
     @media (max-width: 640px) {
-      .kpi-grid, .cards-grid, .suite-grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 36px; }
+      .sim-scenarios { grid-template-columns: repeat(2, 1fr); }
+      .scen-btn:nth-child(2n) { border-right: none; }
+      .scen-btn:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+      .sim-controls, .sim-compare, .indices-grid { grid-template-columns: 1fr; }
+      .regime-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+      .index-item { border-right: none; border-bottom: 1px solid var(--rule); }
+      .index-item:last-child { border-bottom: none; }
     }
   </style>
 </head>
 <body>
+  <div class="gazette-bar">
+    <div class="container gazette-inner">
+      <div class="gazette-meta">
+        <span>Edição Reforma Tributária · EC 132/2023</span>
+        <span class="gazette-sep">|</span>
+        <span>LC 214/2025 &amp; NT 2026.005</span>
+        <span class="gazette-sep">|</span>
+        <span>Motor Híbrido: Live RFB / Sandbox</span>
+      </div>
+      <div>Código Aberto · Licença MIT · v1.0.0</div>
+    </div>
+  </div>
+
   <header>
     <div class="container nav">
       <a class="brand" href="#topo">
-        <span class="brand-mark">RTC</span>
-        <span>Simulador Web — Receita Federal</span>
+        <span class="brand-seal">RTC</span>
+        <div>
+          <div class="brand-title">Simulador Web · Calculadora RTC</div>
+          <div class="brand-sub">Receita Federal · FastAPI + React</div>
+        </div>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#simulador">Simulador</a>
         <a href="#modulos">5 Módulos</a>
-        <a href="#arquitetura">Arquitetura RFB</a>
-        <a href="#inicio-rapido">Início Rápido</a>
-        <a href="#faq">Perguntas Frequentes</a>
-        <a href="#suite">Suíte Completa</a>
-        <a class="nav-cta" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#inicio-rapido">Execução</a>
+        <a href="#faq">FAQ</a>
+        <a href="#suite">Suíte RFB</a>
+        <a class="nav-cta" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">Repositório GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="topo">
-    <section class="hero">
-      <div class="container">
-        <div class="badges">
-          <span class="badge emerald"><span class="badge-dot"></span>Compatível com Receita Federal — LC 214/2025 &amp; NT 2026.005</span>
-          <span class="badge amber">FastAPI + React + TypeScript</span>
-          <span class="badge">Licença MIT • Código Aberto</span>
-          <span class="badge">Motor Híbrido: Live RFB / Sandbox</span>
+    <!-- Hero Editorial + Mini-Simulador LC 214/2025 Funcional -->
+    <section class="hero" id="simulador">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">Compatível com a Receita Federal do Brasil</div>
+          <h1>Simulador Web da <em>Calculadora RTC</em> — Reforma Tributária</h1>
+          <p class="hero-lead">
+            Interface visual full-stack em <strong>FastAPI + React/TypeScript</strong> construída sobre os contratos oficiais da <strong>LC 214/2025</strong> e da <strong>Nota Técnica 2026.005</strong>. Compare <strong>Regime Geral vs. Simples Nacional</strong>, apure a <strong>Base Unificada 2026–2033</strong>, valide <strong>XML NF-e/NFC-e/NFS-e</strong> e emita <strong>DANFSe em PDF</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">
+              Acessar Código no GitHub ↗
+            </a>
+            <a class="btn btn-secondary" href="#inicio-rapido">
+              Executar Localmente ↓
+            </a>
+          </div>
+
+          <div class="spec-ledger" aria-label="Especificações técnicas do projeto">
+            <div class="spec-cell">
+              <div class="spec-val">5 Módulos</div>
+              <div class="spec-label">Comparador, Base 2026–2033, Dados Abertos, XML e DANFSe</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-val">13 Rotas API</div>
+              <div class="spec-label">Backend BFF FastAPI (:8020) + Swagger OpenAPI</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-val">22/22 Testes</div>
+              <div class="spec-label">Pytest + TypeScript/Vite validados em CI</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-val">3 Repos RFB</div>
+              <div class="spec-label">Regime Regular, Simples Nacional e Gerador DANFSe</div>
+            </div>
+          </div>
         </div>
 
-        <h1>
-          Simulador Web da <span class="gradient-text">Calculadora RTC da Receita Federal</span>
-        </h1>
-
-        <p class="hero-lead">
-          Plataforma visual full-stack para simular a <strong>Reforma Tributária Brasileira (LC 214/2025 e NT 2026.005)</strong> sobre os contratos oficiais da Receita Federal: compare <strong>Regime Geral vs Simples Nacional</strong>, apure <strong>CBS, IBS e Imposto Seletivo</strong>, explore a <strong>Base Unificada 2026–2033</strong>, valide <strong>XML NF-e/NFC-e/NFS-e</strong> e emita <strong>DANFSe em PDF</strong>.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">
-            Acessar Repositório no GitHub
-          </a>
-          <a class="btn btn-secondary" href="#inicio-rapido">
-            Rodar Localmente em 2 Minutos
-          </a>
-          <a class="btn btn-secondary" href="#suite">
-            Explorar Suíte Receita Federal (4 Projetos)
-          </a>
-        </div>
-
-        <div class="kpi-grid" aria-label="Destaques técnicos">
-          <div class="kpi">
-            <div class="kpi-value">5 Módulos</div>
-            <div class="kpi-label">Comparador, Base 2026–2033, Dados Abertos, XML e DANFSe</div>
+        <!-- Mini-Simulador Interativo LC 214/2025 (JS Puro) -->
+        <div class="sim-sheet" aria-label="Mini-Simulador LC 214/2025 interativo">
+          <div class="sim-header">
+            <span class="sim-header-title">Demonstrativo Interativo · LC 214/2025</span>
+            <span class="sim-live-tag">Cálculo ao Vivo</span>
           </div>
-          <div class="kpi">
-            <div class="kpi-value">5 Cenários</div>
-            <div class="kpi-label">Presets brasileiros em 1 clique (Cesta Básica, SaaS, IS, Saúde)</div>
+
+          <div class="sim-scenarios" role="tablist" aria-label="Cenários fiscais">
+            <button type="button" class="scen-btn active" data-scen="cesta" role="tab" aria-selected="true">
+              <span class="scen-code">NCM 10063021</span>
+              <span class="scen-name">Cesta Básica (-100%)</span>
+            </button>
+            <button type="button" class="scen-btn" data-scen="bebida" role="tab" aria-selected="false">
+              <span class="scen-code">NCM 22030000</span>
+              <span class="scen-name">Bebida c/ IS</span>
+            </button>
+            <button type="button" class="scen-btn" data-scen="educacao" role="tab" aria-selected="false">
+              <span class="scen-code">NBS 122011200</span>
+              <span class="scen-name">Educação / Saúde</span>
+            </button>
+            <button type="button" class="scen-btn" data-scen="saas" role="tab" aria-selected="false">
+              <span class="scen-code">NBS 115021000</span>
+              <span class="scen-name">Software / TI</span>
+            </button>
           </div>
-          <div class="kpi">
-            <div class="kpi-value">13 Rotas API</div>
-            <div class="kpi-label">Backend BFF FastAPI (porta 8020) com Swagger interativo</div>
+
+          <div class="sim-controls">
+            <div>
+              <label class="field-label" for="sim-valor">
+                <span>Valor da Operação</span>
+                <span id="sim-cst-badge">CST 200 · 200003</span>
+              </label>
+              <div class="sim-input-row">
+                <span class="sim-prefix">R$</span>
+                <input id="sim-valor" class="sim-input" type="number" min="100" step="500" value="25000">
+              </div>
+              <div class="sim-presets-row">
+                <div class="quick-val-group">
+                  <button type="button" class="quick-val" data-val="10000">10 mil</button>
+                  <button type="button" class="quick-val" data-val="25000">25 mil</button>
+                  <button type="button" class="quick-val" data-val="100000">100 mil</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="sim-ano">
+                <span>Ano de Vigência</span>
+                <span id="sim-fase-short">Teste</span>
+              </label>
+              <select id="sim-ano" class="sim-select" aria-label="Selecionar ano de vigência 2026 a 2033">
+                <option value="2026">2026 — Alíquota-teste (1,0%)</option>
+                <option value="2027">2027 — CBS Plena + IS</option>
+                <option value="2028">2028 — CBS Plena + IS</option>
+                <option value="2029">2029 — IBS 10% (Transição)</option>
+                <option value="2030">2030 — IBS 20% (Transição)</option>
+                <option value="2031">2031 — IBS 30% (Transição)</option>
+                <option value="2032">2032 — IBS 40% (Transição)</option>
+                <option value="2033" selected>2033 — Vigência Plena IVA Dual</option>
+              </select>
+              <div class="sim-presets-row">
+                <span id="sim-fase-desc" style="font-size:11px; color:var(--ink-muted);">IVA Dual 26,50% pleno</span>
+              </div>
+            </div>
           </div>
-          <div class="kpi">
-            <div class="kpi-value">22/22 Testes</div>
-            <div class="kpi-label">Pytest + build TypeScript/Vite validados em CI contínuo</div>
+
+          <label class="fator-r-box" id="fator-r-box">
+            <input type="checkbox" id="sim-fator-r" checked>
+            <span><strong>Fator R ≥ 28% (LC 123/2006 Art. 18 §5º-J):</strong> migrar atividade de TI do Anexo V para o Anexo III</span>
+          </label>
+
+          <div class="sim-compare">
+            <div class="regime-col" id="col-rg">
+              <div class="regime-kicker" id="rg-label">Regime Geral · IBS/CBS</div>
+              <div class="regime-total" id="rg-total">R$ 0,00</div>
+              <div class="regime-sub" id="rg-sub">Carga efetiva: 0,00%</div>
+              <div class="bar-track"><div class="bar-fill rg" id="bar-rg"></div></div>
+            </div>
+            <div class="regime-col" id="col-sn">
+              <div class="regime-kicker" id="sn-label">Simples Nacional · Anexo I</div>
+              <div class="regime-total" id="sn-total">R$ 0,00</div>
+              <div class="regime-sub" id="sn-sub">Carga efetiva: 0,00%</div>
+              <div class="bar-track"><div class="bar-fill sn" id="bar-sn"></div></div>
+            </div>
+          </div>
+
+          <div class="sim-verdict" id="sim-verdict">
+            <span id="verdict-text">Calculando comparativo...</span>
+            <span class="sim-verdict-badge" id="verdict-saving"></span>
+          </div>
+
+          <div class="sim-ledger-wrap">
+            <div class="sim-ledger-head">
+              <span>Memória de Cálculo Oficial (Regime Geral)</span>
+              <span id="sim-base-info">Base IBS/CBS: R$ 25.000,00</span>
+            </div>
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Tributo</th>
+                  <th class="num">Alíq. Efet.</th>
+                  <th class="num">Valor</th>
+                  <th style="text-align:right;">Base Legal</th>
+                </tr>
+              </thead>
+              <tbody id="sim-memory-body"></tbody>
+            </table>
+            <div class="sim-note" id="sim-legal-note"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="modulos">
-      <div class="container">
-        <div class="section-eyebrow">5 Módulos Interativos em Português</div>
-        <h2>Tudo para simular e auditar a Reforma Tributária em uma interface única</h2>
-        <p class="section-desc">
-          Projetado para equipes fiscais, contadores, arquitetos de ERP e desenvolvedores que precisam validar regras reais da LC 214/2025 e da Nota Técnica 2026.005 com transparência de memória de cálculo.
-        </p>
-
-        <div class="cards-grid">
-          <article class="card">
-            <span class="card-tag emerald">Módulo 01</span>
-            <h3>Comparador Regime Geral vs Simples Nacional</h3>
-            <p>
-              Editor multi-item com 5 presets brasileiros em 1 clique (<code>operacao_mista_rfb</code>, SaaS TI Fator R, Cesta Básica -100%, Bebidas com Imposto Seletivo e Clínica Saúde -60%), gráficos Recharts, memória de cálculo expansível e diagnósticos <code>REG-*</code> e <code>VSN-*</code>.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag">Módulo 02</span>
-            <h3>Base de Cálculo Unificada (2026–2033)</h3>
-            <p>
-              Simulador interativo por ano de fato gerador (<code>2026</code> a <code>2033</code>), documento (<code>55</code> NF-e / <code>65</code> NFC-e) e natureza (bem/serviço), exibindo <code>baseRG</code>, <code>baseIS</code>, <code>baseSN</code> e avisos automáticos de vigência constitucional.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag amber">Módulo 03</span>
-            <h3>Explorador de Dados Abertos RFB</h3>
-            <p>
-              Catálogo pesquisável em 7 categorias: NCM, NBS, CST &amp; <code>cClassTrib</code>, Alíquotas UF/Município, Atividades do Simples Nacional, Fundamentações LC 214/2025 e tabela de erros <code>REG-*</code> / <code>VSN-*</code> com cópia rápida.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag">Módulo 04</span>
-            <h3>Estúdio XML NT 2026.005</h3>
-            <p>
-              Gera grupos <code>&lt;IBSCBS&gt;</code> e <code>&lt;IS&gt;</code> ou nota completa (<code>nfe</code>, <code>nfce</code>, <code>nfse</code>) diretamente da simulação ativa, com validação estrutural e semântica via <code>lxml</code> apontando linha e coluna exatas.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag emerald">Módulo 05</span>
-            <h3>Estúdio DANFSe com PDF Inline</h3>
-            <p>
-              Carregue ou edite XML NFS-e Padrão Nacional, selecione situação (<code>stc=0</code> Normal, <code>stc=1</code> Cancelada, <code>stc=2</code> Substituída) e canhoto destacável, com geração de PDF real e pré-visualização imediata no navegador.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="card-tag amber">Motor Híbrido</span>
-            <h3>RFB_MODE=auto | live | sandbox</h3>
-            <p>
-              Conecta-se automaticamente aos microserviços oficiais da Receita Federal (ou ao Gateway unificado) e alterna de forma transparente para o motor determinístico Sandbox LC 214/2025 quando offline, informando o cabeçalho <code>X-RFB-Engine-Mode</code>.
-            </p>
-          </article>
+    <!-- Faixa de Índices Oficiais -->
+    <div class="indices-band" aria-label="Índices de referência da Reforma Tributária">
+      <div class="container indices-grid">
+        <div class="index-item">
+          <div class="index-tag">Alíquota de Referência Plena</div>
+          <div class="index-num">26,50%</div>
+          <div class="index-desc">CBS 8,80% + IBS UF 10,70% + IBS Mun 7,00%</div>
+        </div>
+        <div class="index-item">
+          <div class="index-tag">Cesta Básica Nacional</div>
+          <div class="index-num green">−100%</div>
+          <div class="index-desc">Alíquota zero · CST 200 / cClassTrib 200003</div>
+        </div>
+        <div class="index-item">
+          <div class="index-tag">Educação &amp; Saúde</div>
+          <div class="index-num green">−60%</div>
+          <div class="index-desc">LC 214/2025 Arts. 129 e 130 (200028 / 200029)</div>
+        </div>
+        <div class="index-item">
+          <div class="index-tag">Imposto Seletivo (IS)</div>
+          <div class="index-num gold">+ Base IVA</div>
+          <div class="index-desc">Integra base CBS/IBS (Art. 12 §1º V) e incide no SN</div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="arquitetura">
+    <!-- Grade Assimétrica dos 5 Módulos -->
+    <section class="editorial-sec" id="modulos">
       <div class="container">
-        <div class="section-eyebrow">Integração Oficial Receita Federal</div>
-        <h2>Arquitetura compatível com os 3 repositórios oficiais da Calculadora RTC</h2>
-        <p class="section-desc">
-          O backend BFF em FastAPI preserva exatamente os contratos de payload, códigos de validação e regras da legislação complementar, operando com ou sem os containers oficiais da Receita Federal.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">01 · Escopo Funcional Completo</div>
+            <h2>Cinco módulos visuais integrados para simulação, validação e emissão</h2>
+          </div>
+          <p class="sec-desc">
+            Construído para engenheiros fiscais, equipes contábeis e arquitetos de ERP que precisam validar cálculos da LC 214/2025, auditar códigos <code>REG-*</code>/<code>VSN-*</code> e inspecionar artefatos XML e PDF com rastreabilidade legal.
+          </p>
+        </div>
 
-        <div class="arch-box">
-          <div class="arch-flow">
-            <div class="arch-node">
-              <h3>Interface Web (React + Vite)</h3>
-              <ul>
-                <li>• 5 páginas interativas em PT-BR</li>
-                <li>• Tema Claro / Escuro + Recharts</li>
-                <li>• Visualizador inline de PDF DANFSe</li>
-                <li>• Proxy <code>/api -&gt; :8020</code></li>
+        <div class="modules-board">
+          <div class="mod-row-top">
+            <article class="mod-cell">
+              <div>
+                <div class="mod-num">
+                  <span>MÓDULO 01 · COMPARADOR</span>
+                  <span class="mod-route">POST /api/comparador/simular</span>
+                </div>
+                <h3>Comparador Regime Geral vs. Simples Nacional</h3>
+                <p>
+                  Editor multi-item com 5 cenários brasileiros em 1 clique — incluindo a <code>operacao_mista_rfb</code> (<code>docs/exemplos.md</code>) com Cesta Básica, Educação, Imposto Seletivo na base e validação <code>REG-011</code>. Calcula lado a lado o Regime Regular e o Simples Nacional (Anexos I–V, Fator R 28%, Sublimite R$ 3,6M e opção Art. 41 por fora).
+                </p>
+              </div>
+              <ul class="mod-bullets">
+                <li>• Memória de cálculo expansível por item com citação de artigos da LC 214/2025</li>
+                <li>• Gráfico comparativo Recharts (CBS, IBS UF, IBS Mun, IS e DAS Residual)</li>
+                <li>• Inspetor de regras diagnósticas REG-* e VSN-* com severidade</li>
               </ul>
-            </div>
+            </article>
 
-            <div class="arch-arrow" aria-hidden="true">→</div>
-
-            <div class="arch-node highlight">
-              <h3>Backend BFF (FastAPI :8020)</h3>
-              <ul>
-                <li>• <code>RFB_MODE=auto|live|sandbox</code></li>
-                <li>• 7 rotas modulares + Swagger</li>
-                <li>• Validador XML (<code>lxml</code>)</li>
-                <li>• Emissor DANFSe PDF (<code>fpdf2</code>)</li>
+            <article class="mod-cell">
+              <div>
+                <div class="mod-num">
+                  <span>MÓDULO 02 · VIGÊNCIA</span>
+                  <span class="mod-route">POST /api/base-unificada/calcular</span>
+                </div>
+                <h3>Base de Cálculo Unificada (2026–2033)</h3>
+                <p>
+                  Simula a composição de <code>baseRG</code>, <code>baseIS</code> e <code>baseSN</code> a partir das 10 parcelas da nota (<code>vProd</code> a <code>vFCP</code>), alterando dinamicamente as deduções permitidas em cada ano da transição constitucional.
+                </p>
+              </div>
+              <ul class="mod-bullets">
+                <li>• 2026: deduz PIS, COFINS, ICMS e FCP (VIG-2026-TESTE)</li>
+                <li>• 2027+: ignora PIS/COFINS extintos (VIG-2027-PISCOFINS)</li>
+                <li>• 2033: plena vigência sem tributos legados (VIG-2033-PLENA)</li>
               </ul>
-            </div>
+            </article>
+          </div>
 
-            <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="mod-row-mid">
+            <article class="mod-cell">
+              <div>
+                <div class="mod-num">
+                  <span>MÓDULO 03</span>
+                  <span class="mod-route">GET /api/dados-abertos</span>
+                </div>
+                <h3>Dados Abertos RFB</h3>
+                <p>
+                  Catálogo pesquisável em 7 abas: NCM, NBS, CST &amp; <code>cClassTrib</code>, Alíquotas UF/Município, Atividades do Simples Nacional, Fundamentações LC 214/2025 e catálogo <code>REG-*</code>/<code>VSN-*</code> com cópia em 1 clique.
+                </p>
+              </div>
+            </article>
 
-            <div class="arch-node">
-              <h3>Ecossistema Oficial Receita Federal</h3>
-              <ul>
-                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-regime-regular</code></a></li>
-                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-simples-nacional</code></a></li>
-                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-gerador-danfse</code></a></li>
-                <li>• Suporte opcional via <code>RFB_GATEWAY_URL</code></li>
-              </ul>
+            <article class="mod-cell">
+              <div>
+                <div class="mod-num">
+                  <span>MÓDULO 04</span>
+                  <span class="mod-route">POST /api/xml-studio/*</span>
+                </div>
+                <h3>Estúdio XML NT 2026.005</h3>
+                <p>
+                  Gera grupos <code>&lt;IBSCBS&gt;</code> e <code>&lt;IS&gt;</code> ou nota completa (<code>nfe</code>, <code>nfce</code>, <code>nfse</code>) direto da simulação ativa, validando sintaxe e regras semânticas via <code>lxml</code> com linha e coluna exatas.
+                </p>
+              </div>
+            </article>
+
+            <article class="mod-cell">
+              <div>
+                <div class="mod-num">
+                  <span>MÓDULO 05</span>
+                  <span class="mod-route">POST /api/danfse/pdf</span>
+                </div>
+                <h3>Estúdio DANFSe em PDF</h3>
+                <p>
+                  Carregamento instantâneo de NFS-e Padrão Nacional com <code>&lt;IBSCBS&gt;</code>, controle de situação (<code>stc=0</code> Normal, <code>1</code> Cancelada, <code>2</code> Substituída), canhoto destacável e visualização inline do PDF real via <code>fpdf2</code>.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mod-footer-strip">
+            <div>
+              <strong>Motor Híbrido <code>RFB_MODE=auto | live | sandbox</code>:</strong> sonda automaticamente os containers oficiais da Receita Federal e alterna sem interrupção para o motor determinístico local quando offline.
             </div>
+            <div class="mono">Cabeçalho HTTP: X-RFB-Engine-Mode</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="inicio-rapido">
+    <!-- Arquitetura em Linhas Finas -->
+    <section class="editorial-sec" id="arquitetura">
       <div class="container">
-        <div class="section-eyebrow">Início Rápido</div>
-        <h2>Execute o Simulador Web em minutos</h2>
-        <p class="section-desc">
-          Escolha entre execução local (Python + Node.js), chamadas diretas via cURL na API BFF ou orquestração completa via Docker Compose com o perfil oficial da Receita Federal.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">02 · Arquitetura &amp; Integração Oficial</div>
+            <h2>Alinhado aos três repositórios oficiais da Calculadora RTC</h2>
+          </div>
+          <p class="sec-desc">
+            O backend BFF em FastAPI preserva exatamente os contratos de requisição, códigos diagnósticos e geração de documentos da Receita Federal — pronto para rodar isolado em desenvolvimento ou conectado aos microserviços Java/Go via Docker Compose.
+          </p>
+        </div>
 
-        <div class="code-shell">
-          <div class="tabs-bar">
-            <div class="tab-buttons" role="tablist" aria-label="Opções de instalação">
-              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="local">Execução Local</button>
-              <button class="tab-btn" role="tab" aria-selected="false" data-tab="curl">Exemplo cURL (API)</button>
-              <button class="tab-btn" role="tab" aria-selected="false" data-tab="docker">Docker Compose</button>
-              <button class="tab-btn" role="tab" aria-selected="false" data-tab="rfb">Com Containers RFB</button>
+        <div class="arch-frame">
+          <div class="arch-columns">
+            <div class="arch-box">
+              <div>
+                <div class="arch-label">Camada 01 · Cliente Web</div>
+                <h3>Interface React + Vite</h3>
+                <ul class="arch-list">
+                  <li>5 módulos fiscais interativos em PT-BR</li>
+                  <li>Tema Claro / Escuro + numerais tabulares</li>
+                  <li>Gráficos Recharts + editor XML numerado</li>
+                  <li>Visualização inline <code>blob:</code> de DANFSe PDF</li>
+                </ul>
+              </div>
+              <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">Porta :5173 · Proxy /api → :8020</div>
+            </div>
+
+            <div class="arch-connector" aria-hidden="true"><span>→</span></div>
+
+            <div class="arch-box core">
+              <div>
+                <div class="arch-label">Camada 02 · Orquestrador BFF</div>
+                <h3>Backend FastAPI (:8020)</h3>
+                <ul class="arch-list">
+                  <li>Motor híbrido <code>auto | live | sandbox</code></li>
+                  <li>7 módulos de rota + OpenAPI Swagger</li>
+                  <li>Validador XML NT 2026.005 (<code>lxml</code>)</li>
+                  <li>Gerador DANFSe A4 com marcas d'água (<code>fpdf2</code>)</li>
+                </ul>
+              </div>
+              <div class="mono" style="font-size:11.5px; color:var(--green);">Pydantic v2 · 22/22 testes Pytest</div>
+            </div>
+
+            <div class="arch-connector" aria-hidden="true"><span>→</span></div>
+
+            <div class="arch-box">
+              <div>
+                <div class="arch-label">Camada 03 · Serviços Oficiais RFB</div>
+                <h3>Ecossistema Receita Federal</h3>
+                <ul class="arch-list">
+                  <li><a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener noreferrer"><code>calculadora-rtc-regime-regular</code></a> (:8080)</li>
+                  <li><a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener noreferrer"><code>calculadora-rtc-simples-nacional</code></a> (:8082)</li>
+                  <li><a href="https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse" target="_blank" rel="noopener noreferrer"><code>calculadora-rtc-gerador-danfse</code></a> (:8081)</li>
+                  <li>Integração opcional via <code>RFB_GATEWAY_URL</code></li>
+                </ul>
+              </div>
+              <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">Perfil Docker: --profile rfb-official</div>
+            </div>
+          </div>
+
+          <div class="arch-caption">
+            <span>Fallback determinístico em &lt; 5ms quando os serviços oficiais estão offline</span>
+            <span>Contratos compatíveis com EC 132/2023 · LC 214/2025 · NT 2026.005</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Início Rápido com Abas -->
+    <section class="editorial-sec" id="inicio-rapido">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">03 · Implantação e Uso</div>
+            <h2>Execute o Simulador Web em menos de dois minutos</h2>
+          </div>
+          <p class="sec-desc">
+            Sem dependências de Java ou Go em modo local padrão: basta Python 3.10+ e Node.js, ou um único comando Docker Compose com ou sem os containers oficiais da Receita Federal.
+          </p>
+        </div>
+
+        <div class="quick-shell">
+          <div class="quick-bar">
+            <div class="tab-group" role="tablist" aria-label="Métodos de execução">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="local">Execução Local</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="curl">API cURL</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="docker">Docker Compose</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rfb">Com Containers RFB</button>
             </div>
             <button class="copy-btn" type="button" id="copy-code-btn">Copiar comandos</button>
           </div>
 
           <div class="tab-panel active" id="tab-local" role="tabpanel">
-<pre><code># 1. Clonar o repositório oficial
+<pre><code># 1. Clonar o repositório
 git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web.git
 cd receita-federal-calculadora-rtc-simulador-web
 
@@ -740,7 +1555,7 @@ npm run dev</code></pre>
           </div>
 
           <div class="tab-panel" id="tab-curl" role="tabpanel">
-<pre><code># Verificar saúde do BFF e modo ativo do motor (live ou sandbox)
+<pre><code># Consultar saúde do motor híbrido (live ou sandbox)
 curl -s http://localhost:8020/api/health
 
 # Listar os 5 cenários brasileiros pré-configurados
@@ -751,7 +1566,7 @@ curl -s -X POST http://localhost:8020/api/base-unificada/calcular \
   -H "Content-Type: application/json" \
   -d '{
     "anoFatoGerador": 2027,
-    "tipoDocumento": "55",
+    "tipoDocumento": 55,
     "natureza": "bem",
     "vProd": 10000,
     "vFrete": 350,
@@ -764,7 +1579,7 @@ curl -s -X POST http://localhost:8020/api/base-unificada/calcular \
           </div>
 
           <div class="tab-panel" id="tab-docker" role="tabpanel">
-<pre><code># Subir Backend (:8020) + Frontend (:5173) em modo híbrido/sandbox
+<pre><code># Subir Backend (:8020) + Frontend (:5173) em modo híbrido / sandbox
 git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web.git
 cd receita-federal-calculadora-rtc-simulador-web
 
@@ -775,7 +1590,7 @@ docker compose up --build
           </div>
 
           <div class="tab-panel" id="tab-rfb" role="tabpanel">
-<pre><code># Subir o Simulador Web integrado aos 3 containers oficiais da Receita Federal:
+<pre><code># Subir o Simulador Web conectado aos 3 containers oficiais da Receita Federal:
 # - calculadora-rtc-regime-regular (:8080)
 # - calculadora-rtc-simples-nacional (:8082)
 # - calculadora-rtc-gerador-danfse (:8081)
@@ -785,107 +1600,117 @@ docker compose --profile rfb-official up --build</code></pre>
       </div>
     </section>
 
-    <section id="faq">
+    <!-- Perguntas Frequentes -->
+    <section class="editorial-sec" id="faq">
       <div class="container">
-        <div class="section-eyebrow">Perguntas Frequentes</div>
-        <h2>Dúvidas sobre a Calculadora RTC, LC 214/2025 e NT 2026.005</h2>
-        <p class="section-desc">
-          Respostas objetivas sobre o funcionamento do Simulador Web e dos tributos da Reforma Tributária Brasileira.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">04 · Perguntas Frequentes</div>
+            <h2>Esclarecimentos sobre LC 214/2025, NT 2026.005 e operação</h2>
+          </div>
+          <p class="sec-desc">
+            Respostas diretas sobre a apuração de CBS, IBS, Imposto Seletivo, regras de transição 2026–2033 e integração com a Calculadora RTC oficial da Receita Federal.
+          </p>
+        </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>O que é a Calculadora RTC da Receita Federal e como este Simulador Web se integra a ela?</summary>
             <p>
-              A Calculadora RTC é a suíte de referência aberta publicada pela Receita Federal do Brasil no GitHub (<code>calculadora-rtc-regime-regular</code>, <code>calculadora-rtc-simples-nacional</code> e <code>calculadora-rtc-gerador-danfse</code>). Este Simulador Web consome exatamente esses contratos via <code>RFB_MODE=auto|live|sandbox</code> e oferece 5 módulos visuais prontos para análise comparativa, validação de XML e geração de DANFSe em PDF.
+              A Calculadora RTC (Regime Tributário de Consumo) é o conjunto de microserviços de código aberto publicados pela Receita Federal do Brasil no GitHub (<code>calculadora-rtc-regime-regular</code>, <code>calculadora-rtc-simples-nacional</code> e <code>calculadora-rtc-gerador-danfse</code>). Este Simulador Web consome esses contratos via <code>RFB_MODE=auto|live|sandbox</code> e disponibiliza 5 módulos visuais para análise comparativa, validação de XML e emissão de DANFSe em PDF.
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>Como CBS, IBS e Imposto Seletivo (IS) são calculados na LC 214/2025?</summary>
+            <summary>Como funciona o cálculo de CBS, IBS e Imposto Seletivo (IS) na LC 214/2025?</summary>
             <p>
-              A CBS (Contribuição sobre Bens e Serviços, federal) e o IBS (Imposto sobre Bens e Serviços, estadual e municipal) incidem por fora sobre o valor da operação. Quando o produto está sujeito ao Imposto Seletivo (como bebidas alcoólicas e itens previstos na LC 214/2025), o valor do IS compõe a base de cálculo de CBS e IBS. Cesta Básica Nacional conta com redução de 100% (<code>CST 200 / cClassTrib 200003</code>) e Educação/Saúde contam com redução de 60%.
+              Na Lei Complementar 214/2025, a CBS (federal) e o IBS (estadual e municipal) operam sob o modelo de IVA Dual com cálculo por fora. Produtos sujeitos ao Imposto Seletivo (como bebidas alcoólicas e bebidas açucaradas) têm o valor do IS somado à base de cálculo de CBS e IBS (Art. 12 §1º V). Itens da Cesta Básica Nacional recebem redução de 100% (<code>CST 200 / cClassTrib 200003</code>) e serviços de Educação e Saúde recebem redução de 60%.
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>O Simulador contempla Simples Nacional com Fator R, sublimite e Art. 41?</summary>
+            <summary>Como o Simulador compara o Regime Geral com o Simples Nacional?</summary>
             <p>
-              Sim. O Comparador Tributário avalia Anexos I a V do Simples Nacional, enquadramento automático pelo Fator R (28%), sublimite estadual de R$ 3,6 milhões e a opção híbrida do Art. 41 da LC 214/2025 (recolhimento de IBS/CBS por fora para transferência integral de créditos B2B), exibindo diagnósticos <code>VSN-*</code> e a economia líquida frente ao Regime Geral.
+              O Comparador Tributário executa lado a lado a apuração do Regime Regular e do Simples Nacional (Anexos I a V da LC 123/2006), contemplando migração automática pelo Fator R (≥ 28% do Anexo V para o Anexo III), sublimite estadual de R$ 3,6 milhões e a opção híbrida do Art. 41 da LC 214/2025 (recolhimento de IBS/CBS por fora para transferência integral de crédito B2B), exibindo economia em reais e diagnósticos <code>REG-*</code> e <code>VSN-*</code>.
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>Quais mudanças a Base Unificada aplica entre 2026 e 2033?</summary>
+            <summary>Quais regras mudam na Base de Cálculo Unificada entre 2026 e 2033?</summary>
             <p>
-              Em 2026 (fase de testes), PIS, COFINS, ICMS e FCP são excluídos da base de cálculo. A partir de 2027, PIS e COFINS são extintos com aviso <code>VIG-2027-PISCOFINS</code>. Entre 2029 e 2032, aplica-se a transição escalonada entre ICMS/ISS e IBS (<code>VIG-2029-TRANSICAO</code>). Em 2033, vigora o IVA Dual pleno (<code>VIG-2033-PLENA</code>).
+              Em 2026 (ano-teste), PIS, COFINS, ICMS e FCP ainda são deduzidos da base de cálculo de IBS/CBS e IS. A partir de 2027, PIS e COFINS são extintos com aviso <code>VIG-2027-PISCOFINS</code> e substituídos pela CBS plena. Entre 2029 e 2032, ICMS e ISS são reduzidos gradualmente de 10% a 40% (<code>VIG-2029-TRANSICAO</code>). Em 2033, o IVA Dual entra em vigência plena sem dedução de tributos antigos (<code>VIG-2033-PLENA</code>).
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>Posso gerar e validar XML NT 2026.005 e PDF DANFSe sem Docker ou Java/Go?</summary>
+            <summary>O Estúdio XML e o Gerador de DANFSe funcionam sem subir os containers da Receita Federal?</summary>
             <p>
-              Sim. Em modo padrão <code>RFB_MODE=auto</code> ou <code>sandbox</code>, o backend Python executa localmente o motor determinístico compatível com a LC 214/2025, gera e valida grupos <code>&lt;IBSCBS&gt;</code> e <code>&lt;IS&gt;</code> via <code>lxml</code> com indicação de linha/coluna e emite PDF real do DANFSe via <code>fpdf2</code> com suporte a marcas d'água (<code>stc=0|1|2</code>) e canhoto destacável.
+              Sim. Com <code>RFB_MODE=auto</code> (padrão) ou <code>sandbox</code>, o backend executa localmente o motor determinístico compatível com a LC 214/2025, gera e valida grupos <code>&lt;IBSCBS&gt;</code> e <code>&lt;IS&gt;</code> via <code>lxml</code> com indicação de linha e coluna e emite PDF real do DANFSe via <code>fpdf2</code> com marcas d'água de situação (<code>stc=0</code>, <code>1</code> ou <code>2</code>) e canhoto destacável.
             </p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="suite">
+    <!-- Suíte Completa Receita Federal (4 Repositórios PT-BR) -->
+    <section class="editorial-sec" id="suite" style="border-bottom:none;">
       <div class="container">
-        <div class="section-eyebrow">Ecossistema Completo</div>
-        <h2>Suíte Completa Receita Federal — 4 Projetos Open-Source</h2>
-        <p class="section-desc">
-          Quatro repositórios independentes e integráveis construídos sobre os contratos oficiais da <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener noreferrer" style="color: var(--sky); text-decoration: underline;">Receita Federal do Brasil</a>.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">05 · Ecossistema Completo</div>
+            <h2>Suíte Calculadora RTC — 4 Projetos de Código Aberto</h2>
+          </div>
+          <p class="sec-desc">
+            Quatro repositórios independentes e integráveis construídos sobre os contratos públicos da <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener noreferrer" style="color:var(--green); text-decoration:underline; text-underline-offset:3px;">Receita Federal do Brasil</a> para cobertura ponta a ponta da Reforma Tributária.
+          </p>
+        </div>
 
         <div class="suite-grid">
           <article class="suite-card">
             <div>
-              <span class="card-tag">Projeto 01 • API &amp; SDKs</span>
-              <h3>API Gateway &amp; SDKs (Python, TypeScript e CLI)</h3>
-              <p>Gateway unificada FastAPI, SDK Python, SDK TypeScript e CLI <code>rfb-rtc</code> orquestrando Regime Geral, Simples Nacional, Dados Abertos, XML e DANFSe PDF.</p>
+              <div class="suite-kicker">Projeto 01 · API Gateway, SDKs &amp; CLI</div>
+              <h3>API Unificada e SDKs (Python, TypeScript e CLI)</h3>
+              <p>Gateway FastAPI, SDK Python, SDK TypeScript e CLI <code>rfb-rtc</code> orquestrando Regime Geral, Simples Nacional, Base Unificada, Dados Abertos, XML e DANFSe PDF.</p>
             </div>
             <div class="suite-links">
-              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/">Landing Page</a>
-              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/">Página do Projeto</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
           <article class="suite-card">
             <div>
-              <span class="card-tag emerald">Projeto 02 • IA &amp; MCP</span>
-              <h3>Copiloto Fiscal IA &amp; Servidor MCP</h3>
-              <p>Servidor Model Context Protocol com 10 ferramentas fiscais determinísticas, 3 recursos legais da LC 214/2025 e Copiloto sem alucinação para IDEs e assistentes de IA.</p>
+              <div class="suite-kicker">Projeto 02 · Inteligência Artificial &amp; MCP</div>
+              <h3>Copiloto Fiscal e Servidor MCP</h3>
+              <p>Servidor Model Context Protocol com 10 ferramentas fiscais determinísticas, 3 recursos normativos da LC 214/2025 e Copiloto sem alucinação para assistentes e IDEs.</p>
             </div>
             <div class="suite-links">
-              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/">Landing Page</a>
-              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/">Página do Projeto</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
           <article class="suite-card">
             <div>
-              <span class="card-tag amber">Projeto 03 • Auditoria em Lote</span>
-              <h3>Auditor Fiscal em Lote &amp; Transição 2026–2033</h3>
-              <p>Processamento concorrente de XMLs NF-e/NFC-e/NFS-e, ZIP, CSV e Excel com curva constitucional 2026–2033 e relatórios executivos em HTML, PDF e CSV.</p>
+              <div class="suite-kicker">Projeto 03 · Auditoria Fiscal em Lote</div>
+              <h3>Auditor em Lote &amp; Transição 2026–2033</h3>
+              <p>Processamento concorrente de arquivos XML NF-e/NFC-e/NFS-e, ZIP, CSV e Excel com projeção da curva constitucional 2026–2033 e relatórios executivos em HTML, PDF e CSV.</p>
             </div>
             <div class="suite-links">
-              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/">Landing Page</a>
-              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/">Página do Projeto</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
           <article class="suite-card current">
             <div>
-              <span class="card-tag emerald">Projeto 04 • Você está aqui</span>
+              <div class="suite-kicker">Projeto 04 · Você está aqui</div>
               <h3>Simulador Web Full-Stack (Calculadora RTC)</h3>
-              <p>Interface visual interativa em FastAPI + React com Comparador Regime Geral vs Simples Nacional, Base Unificada 2026–2033, Dados Abertos, Estúdio XML e DANFSe PDF.</p>
+              <p>Interface visual em FastAPI + React com Comparador Regime Geral vs. Simples Nacional, Base Unificada 2026–2033, Dados Abertos, Estúdio XML e Emissor DANFSe PDF.</p>
             </div>
             <div class="suite-links">
-              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/">Landing Page Atual</a>
-              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/">Página Atual</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
         </div>
@@ -896,11 +1721,11 @@ docker compose --profile rfb-official up --build</code></pre>
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>Simulador Web da Calculadora RTC — Receita Federal</strong> • Projeto comunitário de código aberto sob licença MIT.<br>
-        Compatível com EC 132/2023, LC 214/2025 e NT 2026.005 (sem vínculo institucional oficial com a RFB).
+        <strong>Simulador Web da Calculadora RTC — Receita Federal</strong> · Projeto comunitário de código aberto sob licença MIT.<br>
+        Compatível com EC 132/2023, LC 214/2025 e NT 2026.005 (sem vínculo institucional oficial com a Receita Federal do Brasil).
       </div>
       <div class="footer-links">
-        <a href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
         <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener noreferrer">ReceitaFederal (Oficial)</a>
         <a href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT</a>
       </div>
@@ -909,19 +1734,231 @@ docker compose --profile rfb-official up --build</code></pre>
 
   <script>
     (function () {
-      const buttons = document.querySelectorAll('.tab-btn');
-      const panels = document.querySelectorAll('.tab-panel');
+      /* =====================================================================
+       * Mini-Simulador LC 214/2025 em JavaScript Puro (zero dependências)
+       * ===================================================================== */
+      const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      const pct = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtBRL = (v) => brl.format(Number.isFinite(v) ? v : 0);
+      const fmtPct = (v) => pct.format(Number.isFinite(v) ? v : 0) + '%';
+
+      const SCENARIOS = {
+        cesta: {
+          nome: 'Arroz beneficiado — Cesta Básica Nacional',
+          cstBadge: 'CST 200 · cClassTrib 200003',
+          reducaoPct: 100,
+          isAdValorem: 0,
+          anexoBase: 'I',
+          aliqSimplesBase: 8.45,
+          artigo: 'LC 214/2025, Art. 125',
+          nota: 'Cesta Básica Nacional possui alíquota zero (-100%) de IBS e CBS no Regime Geral, gerando economia imediata frente à alíquota única do DAS no Anexo I do Simples Nacional.'
+        },
+        bebida: {
+          nome: 'Cerveja de malte — Imposto Seletivo na base',
+          cstBadge: 'CST 000 · cClassTrib 000001',
+          reducaoPct: 0,
+          isAdValorem: 12.0,
+          anexoBase: 'I',
+          aliqSimplesBase: 10.75,
+          artigo: 'LC 214/2025, Arts. 12 §1º V e 409',
+          nota: 'Pelo Art. 12 §1º V da LC 214/2025, o Imposto Seletivo (IS) integra a base de cálculo de CBS e IBS. Pelo Art. 413, o IS também é devido por empresas do Simples Nacional a partir de 2027.'
+        },
+        educacao: {
+          nome: 'Serviços de Educação / Saúde (-60%)',
+          cstBadge: 'CST 200 · cClassTrib 200028',
+          reducaoPct: 60,
+          isAdValorem: 0,
+          anexoBase: 'III',
+          aliqSimplesBase: 13.80,
+          artigo: 'LC 214/2025, Arts. 129 e 130',
+          nota: 'Com a redução de 60% nas alíquotas de CBS e IBS (alíquota efetiva plena de 10,60%), clínicas e instituições de ensino podem obter menor carga no Regime Geral do que nas faixas médias do Simples Nacional.'
+        },
+        saas: {
+          nome: 'Licenciamento SaaS & Consultoria TI',
+          cstBadge: 'CST 000 · cClassTrib 000001',
+          reducaoPct: 0,
+          isAdValorem: 0,
+          anexoBase: 'V',
+          aliqSimplesBase: 19.30,
+          aliqSimplesFatorR: 13.05,
+          artigo: 'LC 214/2025 Art. 14 · LC 123 Art. 18 §5º-J',
+          nota: 'Atividades intelectuais de TI sofrem alíquota efetiva elevada no Anexo V. Quando a folha salarial atinge Fator R ≥ 28%, a empresa migra para o Anexo III; avalie também se clientes B2B exigem crédito integral de IBS/CBS (Art. 41).'
+        }
+      };
+
+      const YEAR_RATES = {
+        2026: { cbs: 0.90, ibsUf: 0.06, ibsMun: 0.04, isAtivo: false, faseShort: 'Teste', faseDesc: 'Alíquota-teste CBS 0,9% + IBS 0,1% (compensável)' },
+        2027: { cbs: 8.80, ibsUf: 0.06, ibsMun: 0.04, isAtivo: true,  faseShort: 'CBS + IS', faseDesc: 'Extinção PIS/COFINS; início CBS plena e IS' },
+        2028: { cbs: 8.80, ibsUf: 0.06, ibsMun: 0.04, isAtivo: true,  faseShort: 'CBS + IS', faseDesc: 'CBS plena (8,8%) + IS; IBS em teste (0,1%)' },
+        2029: { cbs: 8.80, ibsUf: 1.07, ibsMun: 0.70, isAtivo: true,  faseShort: 'IBS 10%', faseDesc: 'Substituição de 10% do ICMS/ISS pelo IBS' },
+        2030: { cbs: 8.80, ibsUf: 2.14, ibsMun: 1.40, isAtivo: true,  faseShort: 'IBS 20%', faseDesc: 'Substituição de 20% do ICMS/ISS pelo IBS' },
+        2031: { cbs: 8.80, ibsUf: 3.21, ibsMun: 2.10, isAtivo: true,  faseShort: 'IBS 30%', faseDesc: 'Substituição de 30% do ICMS/ISS pelo IBS' },
+        2032: { cbs: 8.80, ibsUf: 4.28, ibsMun: 2.80, isAtivo: true,  faseShort: 'IBS 40%', faseDesc: 'Substituição de 40% do ICMS/ISS pelo IBS' },
+        2033: { cbs: 8.80, ibsUf: 10.70, ibsMun: 7.00, isAtivo: true, faseShort: 'Pleno', faseDesc: 'Vigência plena IVA Dual (26,50% referência)' }
+      };
+
+      let activeScen = 'cesta';
+      const elValor = document.getElementById('sim-valor');
+      const elAno = document.getElementById('sim-ano');
+      const elFatorRBox = document.getElementById('fator-r-box');
+      const elFatorR = document.getElementById('sim-fator-r');
+      const scenButtons = document.querySelectorAll('.scen-btn');
+      const quickValButtons = document.querySelectorAll('.quick-val');
+
+      function recalc() {
+        const sc = SCENARIOS[activeScen];
+        const ano = Number(elAno.value) || 2033;
+        const yr = YEAR_RATES[ano] || YEAR_RATES[2033];
+        const baseOrig = Math.max(0, Number(elValor.value) || 0);
+
+        elFatorRBox.classList.toggle('visible', activeScen === 'saas');
+        document.getElementById('sim-cst-badge').textContent = sc.cstBadge;
+        document.getElementById('sim-fase-short').textContent = yr.faseShort;
+        document.getElementById('sim-fase-desc').textContent = yr.faseDesc;
+
+        // 1. Imposto Seletivo (incide a partir de 2027)
+        const aliqIS = yr.isAtivo ? sc.isAdValorem : 0;
+        const valIS = +(baseOrig * (aliqIS / 100)).toFixed(2);
+
+        // 2. Base IBS/CBS = Base original + Imposto Seletivo (Art. 12 §1o V)
+        const baseIBSCBS = +(baseOrig + valIS).toFixed(2);
+        const fatorRed = 1 - sc.reducaoPct / 100;
+
+        const aliqCBS = +(yr.cbs * fatorRed).toFixed(4);
+        const aliqIBSUF = +(yr.ibsUf * fatorRed).toFixed(4);
+        const aliqIBSMun = +(yr.ibsMun * fatorRed).toFixed(4);
+
+        const valCBS = +(baseIBSCBS * (aliqCBS / 100)).toFixed(2);
+        const valIBSUF = +(baseIBSCBS * (aliqIBSUF / 100)).toFixed(2);
+        const valIBSMun = +(baseIBSCBS * (aliqIBSMun / 100)).toFixed(2);
+        const totalRG = +(valIS + valCBS + valIBSUF + valIBSMun).toFixed(2);
+        const cargaRG = baseOrig > 0 ? (totalRG / baseOrig) * 100 : 0;
+
+        // 3. Simples Nacional (DAS + IS cumulativo se aplicável)
+        let anexoEf = sc.anexoBase;
+        let aliqSN = sc.aliqSimplesBase;
+        if (activeScen === 'saas' && elFatorR.checked) {
+          anexoEf = 'III';
+          aliqSN = sc.aliqSimplesFatorR;
+        }
+        const valDAS = +(baseOrig * (aliqSN / 100)).toFixed(2);
+        const totalSN = +(valDAS + valIS).toFixed(2);
+        const cargaSN = baseOrig > 0 ? (totalSN / baseOrig) * 100 : 0;
+
+        // 4. Atualizar placar e barras
+        document.getElementById('rg-total').textContent = fmtBRL(totalRG);
+        document.getElementById('rg-sub').textContent = 'Carga efetiva: ' + fmtPct(cargaRG);
+        document.getElementById('sn-label').textContent =
+          'Simples Nacional · Anexo ' + anexoEf + (activeScen === 'saas' && elFatorR.checked ? ' (Fator R)' : '');
+        document.getElementById('sn-total').textContent = fmtBRL(totalSN);
+        document.getElementById('sn-sub').textContent =
+          'Carga efetiva: ' + fmtPct(cargaSN) + (valIS > 0 ? ' (inclui IS)' : '');
+
+        const maxTotal = Math.max(totalRG, totalSN, 1);
+        document.getElementById('bar-rg').style.width = Math.max(totalRG > 0 ? 4 : 0, (totalRG / maxTotal) * 100) + '%';
+        document.getElementById('bar-sn').style.width = Math.max(totalSN > 0 ? 4 : 0, (totalSN / maxTotal) * 100) + '%';
+
+        const colRg = document.getElementById('col-rg');
+        const colSn = document.getElementById('col-sn');
+        colRg.classList.toggle('winner', totalRG <= totalSN);
+        colSn.classList.toggle('winner', totalSN < totalRG);
+
+        // 5. Veredito de economia
+        const diff = Math.abs(totalRG - totalSN);
+        const diffPct = maxTotal > 0 ? (diff / maxTotal) * 100 : 0;
+        const verdictEl = document.getElementById('verdict-text');
+        const savingEl = document.getElementById('verdict-saving');
+
+        if (diff < 0.01) {
+          verdictEl.innerHTML = '<strong>Empate técnico</strong> entre Regime Geral e Simples Nacional.';
+          savingEl.textContent = fmtBRL(0);
+        } else if (totalRG < totalSN) {
+          verdictEl.innerHTML = '<strong>Regime Geral</strong> é mais econômico neste cenário (' + ano + ').';
+          savingEl.textContent = 'Economia: ' + fmtBRL(diff) + ' (−' + fmtPct(diffPct) + ')';
+        } else {
+          verdictEl.innerHTML = '<strong>Simples Nacional (Anexo ' + anexoEf + ')</strong> é mais econômico neste cenário (' + ano + ').';
+          savingEl.textContent = 'Economia: ' + fmtBRL(diff) + ' (−' + fmtPct(diffPct) + ')';
+        }
+
+        // 6. Memória de cálculo
+        document.getElementById('sim-base-info').textContent =
+          'Base IBS/CBS: ' + fmtBRL(baseIBSCBS) + (valIS > 0 ? ' (Base + IS)' : '');
+
+        const rows = [];
+        if (sc.isAdValorem > 0) {
+          rows.push({
+            tributo: 'Imposto Seletivo (IS)' + (yr.isAtivo ? '' : ' [início 2027]'),
+            aliq: fmtPct(aliqIS),
+            val: fmtBRL(valIS),
+            legal: 'LC 214/2025 Art. 409'
+          });
+        }
+        rows.push(
+          { tributo: 'CBS (Federal)', aliq: fmtPct(aliqCBS), val: fmtBRL(valCBS), legal: sc.artigo },
+          { tributo: 'IBS Estadual (UF)', aliq: fmtPct(aliqIBSUF), val: fmtBRL(valIBSUF), legal: sc.artigo },
+          { tributo: 'IBS Municipal', aliq: fmtPct(aliqIBSMun), val: fmtBRL(valIBSMun), legal: sc.artigo }
+        );
+
+        const tbody = document.getElementById('sim-memory-body');
+        tbody.innerHTML = rows
+          .map(
+            (r) =>
+              '<tr><td>' +
+              r.tributo +
+              '</td><td class="num">' +
+              r.aliq +
+              '</td><td class="num"><strong>' +
+              r.val +
+              '</strong></td><td style="text-align:right; font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">' +
+              r.legal +
+              '</td></tr>'
+          )
+          .join('');
+
+        document.getElementById('sim-legal-note').textContent = sc.nota;
+      }
+
+      scenButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeScen = btn.getAttribute('data-scen');
+          scenButtons.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          recalc();
+        });
+      });
+
+      quickValButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          elValor.value = btn.getAttribute('data-val');
+          recalc();
+        });
+      });
+
+      elValor.addEventListener('input', recalc);
+      elAno.addEventListener('change', recalc);
+      elFatorR.addEventListener('change', recalc);
+      recalc();
+
+      /* =====================================================================
+       * Abas de Execução Rápida + Botão Copiar
+       * ===================================================================== */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
       const copyBtn = document.getElementById('copy-code-btn');
 
-      buttons.forEach((btn) => {
+      tabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-tab');
-          buttons.forEach((b) => {
-            b.classList.toggle('active', b === btn);
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          tabButtons.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
           });
-          panels.forEach((panel) => {
-            panel.classList.toggle('active', panel.id === 'tab-' + target);
+          tabPanels.forEach((p) => {
+            p.classList.toggle('active', p.id === 'tab-' + target);
           });
         });
       });
