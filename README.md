@@ -2,19 +2,19 @@
 
 **Simulador Web Full-Stack para a Calculadora RTC da Receita Federal do Brasil: CBS, IBS, Imposto Seletivo (IS), Simples Nacional, Base Unificada 2026–2033, Estúdio XML (NT 2026.005) e Gerador DANFSe em PDF.**
 
-[![Landing Page](https://img.shields.io/badge/Landing%20Page-GitHub%20Pages-10b981?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
-[![CI](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml/badge.svg)](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml)
+[![Landing Page](https://img.shields.io/badge/Landing%20Page-GitHub%20Pages-10b981?style=for-the-badge)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![CI](https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml/badge.svg)](https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web/actions/workflows/ci.yml)
 [![Compatível Receita Federal](https://img.shields.io/badge/Receita%20Federal-Compat%C3%ADvel%20RTC-0ea5e9?style=for-the-badge)](https://github.com/ReceitaFederal)
-[![Legislação](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-f59e0b?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![Legislação](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-f59e0b?style=for-the-badge)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/)
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-22c55e?style=for-the-badge)](LICENSE)
 
 ## Prévia
 
-[![Prévia da landing page](docs/5-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+[![Prévia da landing page](docs/5-landing.png)](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
 > **Projeto open source independente (MIT), sem vínculo com a Receita Federal.** Usa as calculadoras abertas da Receita e não substitui consultoria tributária.
 
-> **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/)
+> **Página de Apresentação Interativa (GitHub Pages):** [https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/)
 
 Plataforma web full-stack (**FastAPI + React + TypeScript + Tailwind CSS + Recharts**) compatível com os 3 repositórios oficiais da **Receita Federal do Brasil** (`calculadora-rtc-regime-regular`, `calculadora-rtc-simples-nacional` e `calculadora-rtc-gerador-danfse`, além de suporte opcional ao `RFB_GATEWAY_URL`) com **motor híbrido `RFB_MODE=auto|live|sandbox`**.
 
@@ -26,10 +26,10 @@ Esta suíte de código aberto estende os projetos oficiais publicados em [github
 
 | Projeto | Função Principal | Repositório GitHub | Landing Page (GitHub Pages) |
 | :--- | :--- | :--- | :--- |
-| **API Gateway & SDKs** | API Gateway Unificada (FastAPI), SDK Python/TypeScript e CLI `rfb-rtc` | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/) |
-| **Copiloto Fiscal IA & MCP** | Servidor MCP com 10 ferramentas determinísticas e Copiloto sem alucinação | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
-| **Auditor Fiscal em Lote** | Auditoria de XML/ZIP/CSV/Excel, curva 2026–2033 e relatórios HTML/PDF/CSV | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
-| **Simulador Web Full-Stack** *(este repositório)* | Comparador Regime Geral vs Simples, Base Unificada, Dados Abertos, XML e DANFSe | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/) |
+| **API Gateway & SDKs** | API Gateway Unificada (FastAPI), SDK Python/TypeScript e CLI `rfb-rtc` | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlon-agents/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-api-sdk/) |
+| **Copiloto Fiscal IA & MCP** | Servidor MCP com 10 ferramentas determinísticas e Copiloto sem alucinação | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlon-agents/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
+| **Auditor Fiscal em Lote** | Auditoria de XML/ZIP/CSV/Excel, curva 2026–2033 e relatórios HTML/PDF/CSV | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlon-agents/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
+| **Simulador Web Full-Stack** *(este repositório)* | Comparador Regime Geral vs Simples, Base Unificada, Dados Abertos, XML e DANFSe | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/) |
 
 ---
 
@@ -113,7 +113,7 @@ Todas as respostas incluem o cabeçalho `X-RFB-Engine-Mode: live | sandbox`.
 ### 0. Clonar o Repositório
 
 ```bash
-git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web.git
+git clone https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web.git
 cd receita-federal-calculadora-rtc-simulador-web
 ```
 
