@@ -10,7 +10,7 @@
 
 Se você identificar uma vulnerabilidade de segurança — incluindo falhas de validação XML (`lxml`/XXE), injeção de conteúdo na geração de PDF DANFSe, exposição indevida de variáveis de ambiente ou falhas na API BFF FastAPI — **não abra uma issue pública**.
 
-1. Utilize a aba **Security → Report a vulnerability** (*Private Vulnerability Reporting*) neste repositório no GitHub, ou entre em contato diretamente com o mantenedor pelo perfil [@marlonferreira1800-hue](https://github.com/marlonferreira1800-hue).
+1. Utilize a aba **Security → Report a vulnerability** (*Private Vulnerability Reporting*) neste repositório no GitHub, ou entre em contato diretamente com o mantenedor pelo perfil [@marlon-agents](https://github.com/marlon-agents).
 2. Inclua os passos mínimos para reprodução, versão utilizada e impacto estimado.
 3. Nosso objetivo é confirmar o recebimento em até **48 horas** e disponibilizar correção coordenada com crédito ao pesquisador, se desejado.
 

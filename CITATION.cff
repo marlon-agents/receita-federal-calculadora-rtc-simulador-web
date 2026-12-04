@@ -8,9 +8,9 @@ type: software
 authors:
   - family-names: "Ferreira"
     given-names: "Marlon"
-    alias: "marlonferreira1800-hue"
-repository-code: "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web"
-url: "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/"
+    alias: "marlon-agents"
+repository-code: "https://github.com/marlon-agents/receita-federal-calculadora-rtc-simulador-web"
+url: "https://marlon-agents.github.io/receita-federal-calculadora-rtc-simulador-web/"
 abstract: "Plataforma web full-stack em FastAPI e React/TypeScript compatível com os repositórios oficiais da Calculadora RTC da Receita Federal do Brasil (LC 214/2025 e NT 2026.005), incluindo Comparador Regime Geral vs Simples Nacional, Base de Cálculo Unificada 2026–2033, Explorador de Dados Abertos, Estúdio XML e Gerador DANFSe em PDF."
 keywords:
   - receita-federal
